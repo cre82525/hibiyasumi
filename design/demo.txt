@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ひびやすみ｜ガラスの体験版</title>
+<style>
+*{box-sizing:border-box}
+:root{font-family:"Yu Gothic UI","Hiragino Sans","Meiryo",sans-serif;color:#142544;line-height:1.55;background:#f5f8fc;--accent:#255ade;--curve:cubic-bezier(.23,1,.32,1)}
+body{margin:0;display:grid;min-height:100svh;align-items:center}
+main{width:min(1060px,92vw);margin:26px auto}
+header,.brand,footer,button,.controls,.meter,.level,label span{display:flex;align-items:center}
+header,footer{justify-content:space-between;gap:20px}
+header{margin-bottom:20px}
+.brand{gap:12px;flex:none}
+.brand img{width:38px;height:38px;border-radius:11px}
+h1{font-weight:700;letter-spacing:.06em;margin:0;font-size:22px}
+.tag{display:inline-block;padding:4px 9px;font-size:11px;border-radius:7px;background:#e3ebfc;color:#2854ad;font-weight:700;letter-spacing:.05em}
+p{margin:0}
+header p{font-size:14px;font-weight:550;letter-spacing:.025em;color:#415578}
+.stage{display:block;position:relative;isolation:isolate;aspect-ratio:2.4;border-radius:22px;overflow:hidden;box-shadow:0 10px 25px #1c44651a,0 1px 4px #173d520d;background:#1b436c url("{{LAKE}}") center/cover;cursor:crosshair;touch-action:pinch-zoom;user-select:none;-webkit-user-select:none}
+.stage:focus-visible,button:focus-visible,input:focus-visible+span{outline:3px solid #618fff;outline-offset:3px}
+footer{margin:22px 0 0}
+button{border:0;gap:8px;justify-content:center;min-height:43px;border-radius:12px;transition:background .16s ease,transform .16s var(--curve);background:#fff;color:#1a345f;box-shadow:inset 0 0 0 1px #d7e0ee;padding:10px 16px;font-weight:650;font-size:13px;line-height:1.5;font-family:inherit;white-space:nowrap}
+button, label{cursor:pointer}
+button svg{width:17px;height:17px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round}
+button:hover{background:#eaf1fd}
+button:active{transform:scale(.98)}
+#play{background:#1949bd;color:white;box-shadow:none;min-width:136px}
+#play:hover{background:#123892}
+#play svg{fill:currentColor;stroke:none}
+#play:not(.playing) .stop,#play.playing .start{display:none}
+.controls{gap:10px}
+.level{background:#e8eef6;padding:4px;gap:2px;border-radius:12px}
+label{position:relative}
+input{position:absolute;opacity:0;pointer-events:none}
+label span{min-height:35px;border-radius:9px;justify-content:center;min-width:65px;padding:6px 13px;font-size:13px;color:#455d7c;font-weight:600;letter-spacing:.03em;}
+label:hover span{color:#152646}
+input:checked+span{color:#1b4cc8;box-shadow:0 1px 4px #385a811f;background:#fff}
+.meter{gap:11px;min-width:0;flex:1 1 auto;font-size:12px;font-weight:600;color:#536986}
+.bar{position:relative;height:6px;flex:1;max-width:150px;border-radius:9px;background:#dfe7f1;overflow:hidden}
+#amount{position:absolute;inset:0;background:#376ce7;transform-origin:left;transform:scaleX(0);transition:transform 180ms var(--curve)}
+#count{font-variant-numeric:tabular-nums;min-width:34px;color:#33517a;text-align:right}
+.info{border-top:1px solid #dae4f1;padding:15px 0 0;margin-top:22px;display:flex;justify-content:space-between;gap:12px;font-size:12px;color:#5e728d}
+.info b{font-weight:600;color:#264576}
+@media(max-width:920px){.meter .bar{max-width:90px}.level span{min-width:48px;padding-inline:9px}button{padding:10px 11px}.controls{gap:8px}#play{min-width:122px}footer{gap:12px}.info{font-size:11px}header p{font-size:13px}}
+@media(max-width:750px){main{margin:20px auto;width:min(92vw,640px)}header,footer{align-items:stretch;flex-direction:column;gap:12px}.stage{aspect-ratio:1.5;background-position:54% center;border-radius:16px}.level{align-self:flex-start}.level label{flex:1}.level span{min-width:54px}.controls{justify-content:flex-end}.meter{margin:4px 0}.meter .bar{max-width:none}.info{flex-direction:column;gap:4px;margin-top:18px;padding-top:12px}.info p:last-of-type{display:none}footer{display:grid;grid-template-columns:1fr 1fr;margin-top:16px}.meter{grid-area:1/1/2/3}.level{grid-area:2/1/3/3}.controls{grid-area:3/1/4/3}.controls button{flex:1}header p{font-size:13px}.brand img{width:31px;height:31px}h1{font-size:19px}.tag{font-size:10px}.brand{gap:9px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<div class="brand"><img alt="" src="{{MARK}}"><h1>ひびやすみ</h1><span class="tag">体験版</span></div>
+<p>風景をクリックしたり、スクロールしたりしてみてください。</p>
+</header>
+<div id="scene" class="stage" tabindex="0" role="button" aria-label="湖の風景。クリックやスクロールでひびを入れます"></div>
+<footer>
+<div class="meter"><span>ひびの量</span><span class="bar"><span id="amount"></span></span><span id="count">0%</span></div>
+<div class="level" role="radiogroup" aria-label="ひびの強さ">
+<label><input type="radio" name="power" value="0"><span>弱め</span></label>
+<label><input type="radio" name="power" value="1" checked><span>ふつう</span></label>
+<label><input type="radio" name="power" value="2"><span>強め</span></label>
+</div>
+<div class="controls">
+<button id="play"><svg viewBox="0 0 20 20" class="start"><path d="M4 3q0-2 2-1l12 7q1.5 1 0 2L6 18q-2 1-2-1Z"/></svg><svg class="stop" viewBox="0 0 20 20"><rect x="3" y="3" rx="2" width="14" height="14"/></svg><span>自動で試す</span></button>
+<button id="reset"><svg viewBox="0 0 24 24"><path d="M4 10a8 8 0 1 1 1 7M4 4v6h6"/></svg>ひびを消す</button>
+</div>
+</footer>
+<div class="info"><p>体験版では<b>約10秒</b>で消えます。拡張機能では<b>15〜180秒</b>で調整できます。</p><p>すべて消す　<b>Alt + Shift + H</b></p></div>
+</main>
+<script>{{ENGINE}}</script>
+<script>
+(()=>{
+const $ = id=>document.getElementById(id);
+const stage = $('scene');
+const glass = new HibiSurface.Surface(stage);
+let power=1,timer=0,meterTimer=0;
+function update() {
+  const now=Date.now();
+  const total=glass.items.reduce((sum,p)=>sum+Math.max(0,1-(now-p.t)/10000),0);
+  const percent=Math.min(100,Math.round(total*100/[21,14,8][power]));
+  $('amount').style.transform='scaleX('+(percent/100)+')';
+  $('count').textContent=percent+'%';
+  clearTimeout(meterTimer);
+  if(total>0)meterTimer=setTimeout(update,120);
+}
+function config(){
+ power=Number(document.querySelector('input:checked').value);
+ glass.configure({on:true,strength:power,life:10000,since:0});
+ update();
+}
+config();
+document.querySelector('.level').onchange=config;
+function stop() {
+ clearTimeout(timer);timer=0;
+ $('play').classList.remove('playing');
+ $('play').querySelector('span').textContent='自動で試す';
+}
+function reset(){stop();glass.clear();update();}
+function add(x,y,seed){glass.hit(x,y,seed);update();}
+function user(x,y){stop();add(x,y);}
+HibiSurface.listen(stage,user);
+stage.onkeydown=e=>{ if(e.code==='Space'||e.code==='Enter'){e.preventDefault();user(.5,.5);} };
+let y;
+stage.addEventListener('pointerdown',e=>{y=e.clientY;});
+stage.addEventListener('pointermove',e=>{
+ if(e.pointerType==='touch'&&e.buttons && Math.abs(e.clientY-y)>70){y=e.clientY;user();}
+});
+$('reset').onclick=reset;
+window.addEventListener('keydown',e=>{if(e.altKey&&e.shiftKey&&e.code==='KeyH'||e.key==='Escape')reset()});
+const path=[[.37,.43],[.69,.34],[.24,.66],[.52,.58],[.81,.54],[.13,.34],[.44,.19],[.92,.72],[.58,.79],[.30,.84],[.75,.19],[.60,.38],[.07,.72],[.42,.75],[.88,.26],[.22,.25],[.68,.65],[.49,.42],[.32,.59],[.84,.76],[.15,.15],[.51,.9],[.76,.45],[.28,.39]];
+$('play').onclick=()=>{
+ if(timer){stop();return;}
+ reset();
+ $('play').classList.add('playing');$('play').querySelector('span').textContent='再生を停止';
+ let i=0;
+ function tick(){
+  const [x,y]=path[i];
+  add(x,y,165532+(i++)*97621);
+  if(i<[24,18,11][power])timer=setTimeout(tick,i===1?580:210);
+  else stop();
+ }
+ tick();
+};
+})();
+</script>
+</body>
+</html>

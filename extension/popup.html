@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ひびやすみ</title>
+<link rel="stylesheet" href="popup.css">
+</head>
+<body>
+<main>
+<header>
+  <img width="32" height="32" src="icons/48.png" alt="">
+  <h1>ひびやすみ</h1>
+  <label class="master">
+    <span id="state">オン</span>
+    <input id="enabled" type="checkbox" role="switch" aria-label="ひびやすみを有効にする" checked>
+    <span class="track"></span>
+  </label>
+</header>
+<div class="art">
+  <button type="button" id="lake" aria-label="風景をクリックしてひびを試す"></button>
+  <span class="hint"><svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><path d="m7 7 5 14 2-6 6-2zM7 1v2M1 7h2m0-4 1.5 1.5M12 3l-1.5 1.5M3 12l1.5-1.5"/></svg>クリックで試す</span>
+  <button type="button" id="replay" aria-label="試し割りをリセット" title="試し割りをリセット">
+    <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10a8 8 0 1 1 1 7M4 4v6h6"/></svg>
+  </button>
+</div>
+<section>
+  <div class="row strength">
+    <div class="caption" id="level">ひびの強さ</div>
+    <div class="steps" role="radiogroup" aria-labelledby="level">
+      <label><input type="radio" name="strength" value="0"><span>弱め</span></label>
+      <label><input type="radio" name="strength" value="1" checked><span>ふつう</span></label>
+      <label><input type="radio" name="strength" value="2"><span>強め</span></label>
+    </div>
+  </div>
+  <label class="row life" for="seconds"><span class="caption">ひびが消えるまで</span><output id="duration" for="seconds">60秒</output></label>
+  <input id="seconds" aria-label="ひびが消えるまでの秒数" type="range" min="15" max="180" step="15" value="60">
+  <div class="limits"><span>15秒</span><span>180秒</span></div>
+</section>
+<section class="sites">
+  <div class="caption" id="where">対象サイト</div>
+  <div class="choices" role="group" aria-labelledby="where"></div>
+</section>
+<button type="button" id="clear">
+  <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="m14 4 6 6a1.8 1.8 0 0 1 0 2.6L12.6 20H7l-4-4a2 2 0 0 1 0-2.8L12 4a1.5 1.5 0 0 1 2 0ZM8 8.5l8 8M12 20h10"/></svg>
+  <span id="cleartxt" aria-live="polite">今すぐひびを消す</span>
+  <kbd id="shortcut" hidden></kbd>
+</button>
+<p class="foot">画面を休ませると、古いひびから薄くなります。</p>
+</main>
+<script src="settings.js"></script><script src="glass.js"></script><script src="surface.js"></script><script src="popup.js"></script>
+</body></html>

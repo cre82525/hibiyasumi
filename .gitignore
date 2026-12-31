@@ -2,6 +2,13 @@
 !/.gitignore
 !/.gitattributes
 !/README.md
+!/PRIVACY.md
+!/docs/
+/docs/*
+!/docs/preview.gif
+!/docs/light.png
+!/docs/dense.png
+!/docs/download.svg
 !/extension/
 !/design/
 !/test/
